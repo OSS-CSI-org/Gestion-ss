@@ -1,101 +1,56 @@
 package com.securitesociale.model;
 
-import java.math.BigDecimal;
+import javafx.beans.property.*;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class FeuilleMaladie {
-
-    private int numFeuille;
-    private LocalDate dateEmission;
-    private String statut;
-    private int numConsultation;
-    private LocalDateTime createdAt;
-
-    private int version;
-    private BigDecimal temperature;
-    private String tensionArterielle;
-    private BigDecimal poids;
-    private BigDecimal taille;
-    private Integer frequenceCardiaque;
-    private Integer frequenceRespiratoire;
-    private BigDecimal saturationOxygene;
-    private String antecedents;
-    private String symptomes;
-    private String diagnostic;
-    private String traitementPrescrit;
-    private String observations;
-    private Integer numMedecin;
-
-    private String nomAssure;
-    private String motif;
-    private LocalDate dateConsult;
+    private final IntegerProperty numFeuille = new SimpleIntegerProperty();
+    private final ObjectProperty<LocalDate> dateEmission = new SimpleObjectProperty<>();
+    private final StringProperty statut = new SimpleStringProperty("EN_ATTENTE");
+    private final IntegerProperty numConsultation = new SimpleIntegerProperty();
+    private final StringProperty nomAssure = new SimpleStringProperty();
+    private final StringProperty nomMedecin = new SimpleStringProperty();
+    private final ObjectProperty<LocalDate> dateConsult = new SimpleObjectProperty<>();
+    private final StringProperty diagnostic = new SimpleStringProperty();
 
     public FeuilleMaladie() {}
 
-    public int getNumFeuille() { return numFeuille; }
-    public void setNumFeuille(int v) { this.numFeuille = v; }
+    public FeuilleMaladie(int numFeuille, LocalDate dateEmission, String statut,
+                          int numConsultation, String nomAssure, String nomMedecin,
+                          LocalDate dateConsult, String diagnostic) {
+        this.numFeuille.set(numFeuille);
+        this.dateEmission.set(dateEmission);
+        this.statut.set(statut);
+        this.numConsultation.set(numConsultation);
+        this.nomAssure.set(nomAssure);
+        this.nomMedecin.set(nomMedecin);
+        this.dateConsult.set(dateConsult);
+        this.diagnostic.set(diagnostic);
+    }
 
-    public LocalDate getDateEmission() { return dateEmission; }
-    public void setDateEmission(LocalDate v) { this.dateEmission = v; }
+    public IntegerProperty numFeuilleProperty() { return numFeuille; }
+    public ObjectProperty<LocalDate> dateEmissionProperty() { return dateEmission; }
+    public StringProperty statutProperty() { return statut; }
+    public IntegerProperty numConsultationProperty() { return numConsultation; }
+    public StringProperty nomAssureProperty() { return nomAssure; }
+    public StringProperty nomMedecinProperty() { return nomMedecin; }
+    public ObjectProperty<LocalDate> dateConsultProperty() { return dateConsult; }
+    public StringProperty diagnosticProperty() { return diagnostic; }
 
-    public String getStatut() { return statut; }
-    public void setStatut(String v) { this.statut = v; }
-
-    public int getNumConsultation() { return numConsultation; }
-    public void setNumConsultation(int v) { this.numConsultation = v; }
-
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime v) { this.createdAt = v; }
-
-    public int getVersion() { return version; }
-    public void setVersion(int v) { this.version = v; }
-
-    public BigDecimal getTemperature() { return temperature; }
-    public void setTemperature(BigDecimal v) { this.temperature = v; }
-
-    public String getTensionArterielle() { return tensionArterielle; }
-    public void setTensionArterielle(String v) { this.tensionArterielle = v; }
-
-    public BigDecimal getPoids() { return poids; }
-    public void setPoids(BigDecimal v) { this.poids = v; }
-
-    public BigDecimal getTaille() { return taille; }
-    public void setTaille(BigDecimal v) { this.taille = v; }
-
-    public Integer getFrequenceCardiaque() { return frequenceCardiaque; }
-    public void setFrequenceCardiaque(Integer v) { this.frequenceCardiaque = v; }
-
-    public Integer getFrequenceRespiratoire() { return frequenceRespiratoire; }
-    public void setFrequenceRespiratoire(Integer v) { this.frequenceRespiratoire = v; }
-
-    public BigDecimal getSaturationOxygene() { return saturationOxygene; }
-    public void setSaturationOxygene(BigDecimal v) { this.saturationOxygene = v; }
-
-    public String getAntecedents() { return antecedents; }
-    public void setAntecedents(String v) { this.antecedents = v; }
-
-    public String getSymptomes() { return symptomes; }
-    public void setSymptomes(String v) { this.symptomes = v; }
-
-    public String getDiagnostic() { return diagnostic; }
-    public void setDiagnostic(String v) { this.diagnostic = v; }
-
-    public String getTraitementPrescrit() { return traitementPrescrit; }
-    public void setTraitementPrescrit(String v) { this.traitementPrescrit = v; }
-
-    public String getObservations() { return observations; }
-    public void setObservations(String v) { this.observations = v; }
-
-    public Integer getNumMedecin() { return numMedecin; }
-    public void setNumMedecin(Integer v) { this.numMedecin = v; }
-
-    public String getNomAssure() { return nomAssure; }
-    public void setNomAssure(String v) { this.nomAssure = v; }
-
-    public String getMotif() { return motif; }
-    public void setMotif(String v) { this.motif = v; }
-
-    public LocalDate getDateConsult() { return dateConsult; }
-    public void setDateConsult(LocalDate v) { this.dateConsult = v; }
+    public int getNumFeuille() { return numFeuille.get(); }
+    public void setNumFeuille(int v) { numFeuille.set(v); }
+    public LocalDate getDateEmission() { return dateEmission.get(); }
+    public void setDateEmission(LocalDate v) { dateEmission.set(v); }
+    public String getStatut() { return statut.get(); }
+    public void setStatut(String v) { statut.set(v); }
+    public int getNumConsultation() { return numConsultation.get(); }
+    public void setNumConsultation(int v) { numConsultation.set(v); }
+    public String getNomAssure() { return nomAssure.get(); }
+    public void setNomAssure(String v) { nomAssure.set(v); }
+    public String getNomMedecin() { return nomMedecin.get(); }
+    public void setNomMedecin(String v) { nomMedecin.set(v); }
+    public LocalDate getDateConsult() { return dateConsult.get(); }
+    public void setDateConsult(LocalDate v) { dateConsult.set(v); }
+    public String getDiagnostic() { return diagnostic.get(); }
+    public void setDiagnostic(String v) { diagnostic.set(v); }
 }

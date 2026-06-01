@@ -1,4 +1,36 @@
-.claude/
+# ─────────────────────────────────────────────
+#  .gitignore — Gestion OSS · ENSPY 3GI 2026
+# ─────────────────────────────────────────────
 
-.env/
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
 .idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+*.eclipse
+
+# Configuration sensible (NE JAMAIS COMMITTER)
+src/main/resources/application.properties
+
+# Factures PDF générées à l'exécution
+factures/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/

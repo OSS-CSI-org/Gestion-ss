@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" styleClass="form-container"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.securitesociale.controller.ListeAssuresController">
+    <padding><Insets topRightBottomLeft="20"/></padding>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Liste des assurés" styleClass="page-title"/>
+        <TextField fx:id="rechercheField" promptText="Rechercher par nom ou prénom..."
+                   styleClass="textfield" prefWidth="280" HBox.hgrow="NEVER"/>
+        <Button text="Actualiser" onAction="#handleActualiser" styleClass="btn-secondary"/>
+        <Label fx:id="labelTotal" style="-fx-text-fill: #888;"/>
+    </HBox>
+    <Separator/>
+
+    <TableView fx:id="tableAssures" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNum" text="N°" prefWidth="55"/>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="130"/>
+            <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="130"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+            <TableColumn fx:id="colSexe" text="Sexe" prefWidth="55"/>
+            <TableColumn fx:id="colMedecin" text="Médecin traitant" prefWidth="220"/>
+        </columns>
+        <placeholder><Label text="Aucun assuré enregistré."/></placeholder>
+    </TableView>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Supprimer sélection" onAction="#handleSupprimer" styleClass="btn-danger" prefWidth="180" prefHeight="34"/>
+    </HBox>
+</VBox>

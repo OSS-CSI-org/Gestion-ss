@@ -1,54 +1,60 @@
 package com.securitesociale;
 
 import com.securitesociale.config.DatabaseManager;
-import com.securitesociale.dao.AgentDAO;
-import com.securitesociale.util.PasswordUtil;
+import com.securitesociale.service.DemoDataService;
+import com.securitesociale.util.NavigationUtil;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
-
+/**
+ * Point d'entrée de l'application Gestion OSS.
+ *
+ * Séquence de démarrage :
+ *   1. Initialise le pool HikariCP
+ *   2. Exécute le script SQL (crée tables + insère données de démo)
+ *   3. Génère les vrais hashs BCrypt pour les comptes de démo
+ *   4. Ouvre l'écran de connexion
+ */
 public class App extends Application {
 
+    private static final Logger log = LoggerFactory.getLogger(App.class);
+
     @Override
-    public void start(Stage stage) throws IOException {
-        initializeDatabase();
+    public void start(Stage primaryStage) throws Exception {
+        NavigationUtil.setMainStage(primaryStage);
 
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/login.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Login.fxml"));
         Scene scene = new Scene(loader.load());
-        scene.getStylesheets().add(App.class.getResource("/css/style.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
 
-        stage.setTitle("Gestion Sécurité Sociale — ENSPY");
-        stage.setScene(scene);
-        stage.setResizable(false);
-        stage.centerOnScreen();
-        stage.show();
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Gestion OSS — Connexion");
+        primaryStage.setResizable(false);
+        primaryStage.show();
+        log.info("Application Gestion OSS v2.0 démarrée.");
     }
 
-    private void initializeDatabase() {
-        try {
-            DatabaseManager.initSchema();
-
-            AgentDAO agentDAO = new AgentDAO();
-            if (!agentDAO.exists("admin")) {
-                agentDAO.create("admin", PasswordUtil.hash("Admin@2026"));
-                System.out.println("[Init] Compte agent SS créé");
-                System.out.println("[Init] Login : admin   |   Mot de passe : Admin@2026");
-            }
-        } catch (Exception e) {
-            System.err.println("[Erreur] Initialisation base de données : " + e.getMessage());
-            e.printStackTrace();
-        }
+    @Override
+    public void init() {
+        log.info("Initialisation de la base de données...");
+        // 1. Connexion + création du schéma + insertion données de démo (init.sql)
+        DatabaseManager.initialize();
+        // 2. Générer les vrais hashs BCrypt pour les comptes de démo
+        new DemoDataService().initialiserDonneesDemo();
+        log.info("Initialisation terminée. Application prête.");
     }
 
     @Override
     public void stop() {
-        DatabaseManager.close();
+        DatabaseManager.shutdown();
+        log.info("Application arrêtée proprement.");
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
 }

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.securitesociale.controller.DoctorDashboardController">
+    <children>
+        <!-- Barre latérale -->
+        <VBox prefWidth="260.0" prefHeight="700.0" styleClass="sidebar-doctor"
+              AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.bottomAnchor="0">
+            <children>
+                <!-- Profil médecin -->
+                <VBox alignment="CENTER" spacing="6" style="-fx-padding: 20 10 15 10;">
+                    <Label text="OSS" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label fx:id="labelNomMedecin" text="Dr. ..."
+                           style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" wrapText="true" textAlignment="CENTER"/>
+                    <Label fx:id="labelTypeMedecin" text="Médecin"
+                           style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 11px;" wrapText="true" textAlignment="CENTER"/>
+                </VBox>
+                <Separator style="-fx-background-color: rgba(255,255,255,0.3);"/>
+
+                <!-- Boutons communs -->
+                <VBox spacing="5" style="-fx-padding: 12 8 8 8;" VBox.vgrow="ALWAYS">
+                    <Label text="MES ACTIONS" styleClass="sidebar-section-label"/>
+                    <Button text="Nouvelle consultation" onAction="#handleNouvelleConsultation"
+                            styleClass="sidebar-button" prefWidth="240" prefHeight="42"/>
+                    <Button text="Mes feuilles de maladie" onAction="#handleMesFeuilles"
+                            styleClass="sidebar-button" prefWidth="240" prefHeight="42"/>
+                    <Separator style="-fx-padding: 4 0;"/>
+                    <Label text="MON COMPTE" styleClass="sidebar-section-label"/>
+                    <Button text="Changer mon mot de passe" onAction="#handleChangerMotDePasse"
+                            styleClass="sidebar-button" prefWidth="240" prefHeight="42"/>
+                </VBox>
+
+                <!-- Déconnexion -->
+                <Button text="Déconnexion" onAction="#handleLogout" styleClass="logout-btn"
+                        prefWidth="220" prefHeight="38">
+                    <VBox.margin><Insets bottom="16" left="20" right="20"/></VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+
+        <!-- Zone de contenu -->
+        <AnchorPane fx:id="contentArea" layoutX="260.0" prefHeight="700.0" prefWidth="840.0"
+                    styleClass="content-area"
+                    AnchorPane.topAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+            <children>
+                <VBox alignment="CENTER" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                      AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" spacing="10">
+                    <Label text="Bienvenue dans votre espace médecin"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A5C72;"/>
+                    <Label text="Utilisez le menu de gauche pour accéder à vos fonctionnalités."
+                           style="-fx-text-fill: #888; -fx-font-size: 13px;"/>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

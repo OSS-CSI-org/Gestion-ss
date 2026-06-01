@@ -1,51 +1,55 @@
 package com.securitesociale.model;
 
+import javafx.beans.property.*;
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class Remboursement {
-
-    private int numRemboursement;
-    private String nature;
-    private BigDecimal taux;
-    private BigDecimal montant;
-    private String modeReglement;
-    private String statut;
-    private int numFeuille;
-    private LocalDate dateRemboursement;
-    private String agentLogin;
-    private LocalDateTime createdAt;
+    private final IntegerProperty numRemboursement = new SimpleIntegerProperty();
+    private final StringProperty nature = new SimpleStringProperty();
+    private final ObjectProperty<BigDecimal> taux = new SimpleObjectProperty<>();
+    private final ObjectProperty<BigDecimal> montant = new SimpleObjectProperty<>();
+    private final StringProperty modeReglement = new SimpleStringProperty();
+    private final StringProperty statut = new SimpleStringProperty("EN_ATTENTE");
+    private final IntegerProperty numFeuille = new SimpleIntegerProperty();
+    private final StringProperty nomAssure = new SimpleStringProperty();
 
     public Remboursement() {}
 
-    public int getNumRemboursement() { return numRemboursement; }
-    public void setNumRemboursement(int v) { this.numRemboursement = v; }
+    public Remboursement(int numRemboursement, String nature, BigDecimal taux, BigDecimal montant,
+                         String modeReglement, String statut, int numFeuille, String nomAssure) {
+        this.numRemboursement.set(numRemboursement);
+        this.nature.set(nature);
+        this.taux.set(taux);
+        this.montant.set(montant);
+        this.modeReglement.set(modeReglement);
+        this.statut.set(statut);
+        this.numFeuille.set(numFeuille);
+        this.nomAssure.set(nomAssure);
+    }
 
-    public String getNature() { return nature; }
-    public void setNature(String v) { this.nature = v; }
+    public IntegerProperty numRemboursementProperty() { return numRemboursement; }
+    public StringProperty natureProperty() { return nature; }
+    public ObjectProperty<BigDecimal> tauxProperty() { return taux; }
+    public ObjectProperty<BigDecimal> montantProperty() { return montant; }
+    public StringProperty modeReglementProperty() { return modeReglement; }
+    public StringProperty statutProperty() { return statut; }
+    public IntegerProperty numFeuilleProperty() { return numFeuille; }
+    public StringProperty nomAssureProperty() { return nomAssure; }
 
-    public BigDecimal getTaux() { return taux; }
-    public void setTaux(BigDecimal v) { this.taux = v; }
-
-    public BigDecimal getMontant() { return montant; }
-    public void setMontant(BigDecimal v) { this.montant = v; }
-
-    public String getModeReglement() { return modeReglement; }
-    public void setModeReglement(String v) { this.modeReglement = v; }
-
-    public String getStatut() { return statut; }
-    public void setStatut(String v) { this.statut = v; }
-
-    public int getNumFeuille() { return numFeuille; }
-    public void setNumFeuille(int v) { this.numFeuille = v; }
-
-    public LocalDate getDateRemboursement() { return dateRemboursement; }
-    public void setDateRemboursement(LocalDate v) { this.dateRemboursement = v; }
-
-    public String getAgentLogin() { return agentLogin; }
-    public void setAgentLogin(String v) { this.agentLogin = v; }
-
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime v) { this.createdAt = v; }
+    public int getNumRemboursement() { return numRemboursement.get(); }
+    public void setNumRemboursement(int v) { numRemboursement.set(v); }
+    public String getNature() { return nature.get(); }
+    public void setNature(String v) { nature.set(v); }
+    public BigDecimal getTaux() { return taux.get(); }
+    public void setTaux(BigDecimal v) { taux.set(v); }
+    public BigDecimal getMontant() { return montant.get(); }
+    public void setMontant(BigDecimal v) { montant.set(v); }
+    public String getModeReglement() { return modeReglement.get(); }
+    public void setModeReglement(String v) { modeReglement.set(v); }
+    public String getStatut() { return statut.get(); }
+    public void setStatut(String v) { statut.set(v); }
+    public int getNumFeuille() { return numFeuille.get(); }
+    public void setNumFeuille(int v) { numFeuille.set(v); }
+    public String getNomAssure() { return nomAssure.get(); }
+    public void setNomAssure(String v) { nomAssure.set(v); }
 }

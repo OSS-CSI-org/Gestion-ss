@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<content>
+<VBox spacing="14" styleClass="form-container"
+      fx:controller="com.securitesociale.controller.NouvelleConsultationController">
+    <padding><Insets topRightBottomLeft="24"/></padding>
+    <Label text="Nouvelle consultation / Feuille de maladie" styleClass="page-title"/>
+    <Separator/>
+
+    <!-- Consultation -->
+    <TitledPane text="Informations de consultation" expanded="true" styleClass="titled-pane">
+        <content>
+        <GridPane hgap="16" vgap="10" style="-fx-padding: 10 0 0 0;">
+            <columnConstraints>
+                <ColumnConstraints minWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Assuré *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="assureCombo" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.columnSpan="3"/>
+            <Label text="Date consultation" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <DatePicker fx:id="dateConsultPicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Motif" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextArea fx:id="motifArea" prefRowCount="2" styleClass="textarea" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3"/>
+            <Label text="Diagnostic *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextArea fx:id="diagnosticArea" prefRowCount="3" styleClass="textarea" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3"/>
+        </GridPane>
+        </content>
+    </TitledPane>
+
+    <!-- Prescription médicament -->
+    <TitledPane text="Prescription médicament (optionnel)" expanded="false" styleClass="titled-pane">
+        <content>
+        <GridPane hgap="16" vgap="10" style="-fx-padding: 10 0 0 0;">
+            <columnConstraints>
+                <ColumnConstraints minWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Code médicament" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="codeMedicamentField" promptText="ex: AMX-500" styleClass="textfield" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Nom médicament" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="nomMedicamentField" promptText="ex: Amoxicilline 500mg" styleClass="textfield" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+            <Label text="Posologie" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="posologieField" promptText="ex: 1 cp 3x/jour pendant 7 jours" styleClass="textfield" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
+        </GridPane>
+        </content>
+    </TitledPane>
+
+    <!-- Orientation spécialiste (généraliste uniquement) -->
+    <VBox fx:id="panneauSpecialiste">
+        <TitledPane text="Orientation spécialiste (optionnel)" expanded="false" styleClass="titled-pane">
+            <content>
+            <GridPane hgap="16" vgap="10" style="-fx-padding: 10 0 0 0;">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Spécialiste" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="specialisteCombo" prefWidth="380" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Type d'examen" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="typeExamenField" promptText="ex: ECG + Échocardiographie" styleClass="textfield" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Motif médical" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextArea fx:id="motifMedicalArea" prefRowCount="2" styleClass="textarea" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+            </content>
+        </TitledPane>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Effacer" onAction="#handleEffacer" styleClass="btn-secondary" prefWidth="120" prefHeight="36"/>
+        <Button text="Enregistrer consultation" onAction="#handleEnregistrer" styleClass="btn-primary" prefWidth="220" prefHeight="36"/>
+    </HBox>
+</VBox>
+</content>
+</ScrollPane>

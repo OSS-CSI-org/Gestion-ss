@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane dividerPositions="0.55" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.securitesociale.controller.ListeRemboursementsController"
+           prefHeight="660" prefWidth="920">
+    <!-- Gauche : liste feuilles -->
+    <VBox spacing="10" styleClass="form-container">
+        <padding><Insets topRightBottomLeft="16"/></padding>
+        <Label text="Feuilles en attente de remboursement" styleClass="page-title"/>
+        <Separator/>
+        <TableView fx:id="tableFeuilles" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNum" text="N°" prefWidth="50"/>
+                <TableColumn fx:id="colDateEmission" text="Date" prefWidth="100"/>
+                <TableColumn fx:id="colAssure" text="Assuré" prefWidth="160"/>
+                <TableColumn fx:id="colMedecin" text="Médecin" prefWidth="160"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="90"/>
+            </columns>
+            <placeholder><Label text="Aucune feuille en attente."/></placeholder>
+        </TableView>
+        <Button text="Actualiser" onAction="#handleActualiser" styleClass="btn-secondary"/>
+    </VBox>
+
+    <!-- Droite : panneau traitement -->
+    <VBox spacing="12" styleClass="form-container">
+        <padding><Insets topRightBottomLeft="16"/></padding>
+        <Label text="Traitement du remboursement" styleClass="page-title"/>
+        <Separator/>
+
+        <Label text="Récapitulatif :" style="-fx-font-weight: bold; -fx-text-fill: #1A5C72;"/>
+        <TextArea fx:id="labelRecap" editable="false" prefRowCount="6" wrapText="true"
+                  style="-fx-background-color: #f0f8ff; -fx-font-size: 12px;"/>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Montant calculé :" style="-fx-font-weight: bold;"/>
+            <Label fx:id="labelMontantCalcule" style="-fx-text-fill: #009B8D; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <Label text="Mode de règlement *" styleClass="field-label"/>
+        <ComboBox fx:id="modeReglementCombo" prefWidth="220"/>
+
+        <!-- Simulation virement -->
+        <VBox fx:id="panneauEtapes" spacing="8"
+              style="-fx-background-color: #f0fff0; -fx-background-radius: 6; -fx-padding: 10;">
+            <Label text="Traitement en cours..." style="-fx-font-weight: bold; -fx-text-fill: #009B8D;"/>
+            <Label fx:id="labelEtape" text="" style="-fx-text-fill: #555;"/>
+            <ProgressBar fx:id="barreProgression" prefWidth="300" progress="0"/>
+        </VBox>
+
+        <Button text="Valider le remboursement" onAction="#handleTraiter"
+                styleClass="btn-primary" prefWidth="280" prefHeight="40"/>
+    </VBox>
+</SplitPane>

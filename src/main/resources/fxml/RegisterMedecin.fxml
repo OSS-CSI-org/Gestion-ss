@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<content>
+<VBox spacing="14" styleClass="form-container"
+      fx:controller="com.securitesociale.controller.RegisterMedecinController">
+    <padding><Insets topRightBottomLeft="24"/></padding>
+    <Label text="Enregistrer un médecin" styleClass="page-title"/>
+    <Separator/>
+    <GridPane hgap="16" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Nom *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="nomField" promptText="NOM" styleClass="textfield" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Prénom *" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="prenomField" promptText="Prénom" styleClass="textfield" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <Label text="Email" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="emailField" promptText="email@oss.cm" styleClass="textfield" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Login *" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="loginField" promptText="ex: jdupont" styleClass="textfield" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <Label text="Date naissance" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="dateNaissancePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Sexe" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="sexeCombo" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+        <Label text="Type de médecin *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="typeMedecinCombo" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label fx:id="labelFormationLabel" text="Formation" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <TextField fx:id="typeFormationField" promptText="ex: Médecine générale" styleClass="textfield" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+        <Label fx:id="labelSpecialiteLabel" text="Spécialité" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <TextField fx:id="nomSpecialiteField" promptText="ex: Cardiologie" styleClass="textfield" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+    </GridPane>
+    <Label fx:id="labelMdpGenere" style="-fx-text-fill: #009B8D; -fx-font-weight: bold;"/>
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Effacer" onAction="#handleEffacer" styleClass="btn-secondary" prefWidth="120" prefHeight="36"/>
+        <Button text="Enregistrer" onAction="#handleEnregistrer" styleClass="btn-primary" prefWidth="160" prefHeight="36"/>
+    </HBox>
+</VBox>
+</content>
+</ScrollPane>

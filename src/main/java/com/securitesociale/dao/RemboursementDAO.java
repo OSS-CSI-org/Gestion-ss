@@ -2,53 +2,19 @@ package com.securitesociale.dao;
 
 import com.securitesociale.config.DatabaseManager;
 import com.securitesociale.model.Remboursement;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class RemboursementDAO {
 
-    public List<Remboursement> findAll() {
-        List<Remboursement> list = new ArrayList<>();
-        String sql = "SELECT * FROM remboursements ORDER BY created_at DESC";
-        try (Connection conn = DatabaseManager.getConnection();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            while (rs.next()) list.add(map(rs));
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return list;
-    }
+    private static final Logger log = LoggerFactory.getLogger(RemboursementDAO.class);
 
-    public List<Remboursement> findByStatut(String statut) {
-        List<Remboursement> list = new ArrayList<>();
-        String sql = "SELECT * FROM remboursements WHERE statut = ? ORDER BY created_at DESC";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, statut);
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) list.add(map(rs));
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return list;
-    }
-
-    public Remboursement findById(int numRemboursement) {
-        String sql = "SELECT * FROM remboursements WHERE num_remboursement = ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, numRemboursement);
-            ResultSet rs = ps.executeQuery();
-            return rs.next() ? map(rs) : null;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public Remboursement save(Remboursement r) {
+    public boolean creer(Remboursement r) {
         String sql = """
             INSERT INTO remboursements (nature, taux, montant, mode_reglement, statut, num_feuille)
             VALUES (?, ?, ?, ?, ?, ?)
@@ -61,74 +27,64 @@ public class RemboursementDAO {
             ps.setString(4, r.getModeReglement());
             ps.setString(5, r.getStatut() != null ? r.getStatut() : "EN_ATTENTE");
             ps.setInt(6, r.getNumFeuille());
-            ps.executeUpdate();
-            ResultSet keys = ps.getGeneratedKeys();
-            if (keys.next()) r.setNumRemboursement(keys.getInt(1));
-            return r;
+            int rows = ps.executeUpdate();
+            if (rows > 0) {
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (keys.next()) r.setNumRemboursement(keys.getInt(1));
+                }
+                return true;
+            }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            log.error("Erreur création remboursement : {}", e.getMessage());
         }
+        return false;
     }
 
-    public void updateStatut(int numRemboursement, String statut, String agentLogin) {
-        String sql = "UPDATE remboursements SET statut=?, date_remboursement=NOW(), agent_login=? WHERE num_remboursement=?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, statut);
-            ps.setString(2, agentLogin);
-            ps.setInt(3, numRemboursement);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public void delete(int numRemboursement) {
-        String sql = "DELETE FROM remboursements WHERE num_remboursement = ?";
+    public boolean marquerEffectue(int numRemboursement) {
+        String sql = "UPDATE remboursements SET statut = 'EFFECTUE' WHERE num_remboursement = ?";
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, numRemboursement);
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            log.error("Erreur validation remboursement #{} : {}", numRemboursement, e.getMessage());
         }
+        return false;
     }
 
-    public int count() {
-        String sql = "SELECT COUNT(*) FROM remboursements";
+    public List<Remboursement> listerTous() {
+        String sql = """
+            SELECT r.*, CONCAT(a.prenom,' ',a.nom) AS nom_assure
+            FROM remboursements r
+            JOIN feuilles_maladie f ON r.num_feuille = f.num_feuille
+            JOIN consultations c ON f.num_consultation = c.num_consultation
+            JOIN assures a ON c.num_assure = a.num_assure
+            ORDER BY r.created_at DESC
+            """;
+        List<Remboursement> liste = new ArrayList<>();
         try (Connection conn = DatabaseManager.getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
-            return rs.next() ? rs.getInt(1) : 0;
+            while (rs.next()) liste.add(mapper(rs));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            log.error("Erreur liste remboursements : {}", e.getMessage());
         }
+        return liste;
     }
 
-    public int countByStatut(String statut) {
-        String sql = "SELECT COUNT(*) FROM remboursements WHERE statut = ?";
+    public BigDecimal totalRembourse() {
         try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, statut);
-            ResultSet rs = ps.executeQuery();
-            return rs.next() ? rs.getInt(1) : 0;
+             PreparedStatement ps = conn.prepareStatement(
+                     "SELECT COALESCE(SUM(montant),0) FROM remboursements WHERE statut='EFFECTUE'");
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) return rs.getBigDecimal(1);
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            log.error("Erreur total remboursé : {}", e.getMessage());
         }
+        return BigDecimal.ZERO;
     }
 
-    public int countEnAttente() {
-        String sql = "SELECT COUNT(*) FROM remboursements WHERE statut = 'EN_ATTENTE'";
-        try (Connection conn = DatabaseManager.getConnection();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            return rs.next() ? rs.getInt(1) : 0;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private Remboursement map(ResultSet rs) throws SQLException {
+    private Remboursement mapper(ResultSet rs) throws SQLException {
         Remboursement r = new Remboursement();
         r.setNumRemboursement(rs.getInt("num_remboursement"));
         r.setNature(rs.getString("nature"));
@@ -137,14 +93,7 @@ public class RemboursementDAO {
         r.setModeReglement(rs.getString("mode_reglement"));
         r.setStatut(rs.getString("statut"));
         r.setNumFeuille(rs.getInt("num_feuille"));
-        r.setAgentLogin(rs.getString("agent_login"));
-
-        Date dr = rs.getDate("date_remboursement");
-        if (dr != null) r.setDateRemboursement(dr.toLocalDate());
-
-        Timestamp ts = rs.getTimestamp("created_at");
-        if (ts != null) r.setCreatedAt(ts.toLocalDateTime());
-
+        r.setNomAssure(rs.getString("nom_assure"));
         return r;
     }
 }

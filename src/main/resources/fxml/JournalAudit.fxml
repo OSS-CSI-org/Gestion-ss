@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" styleClass="form-container"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.securitesociale.controller.JournalAuditController">
+    <padding><Insets topRightBottomLeft="20"/></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Journal d'audit" styleClass="page-title"/>
+        <TextField fx:id="rechercheField" promptText="Rechercher dans les logs..." styleClass="textfield" prefWidth="280"/>
+        <Button text="Actualiser" onAction="#handleActualiser" styleClass="btn-secondary"/>
+        <Label fx:id="labelTotal" style="-fx-text-fill: #888;"/>
+    </HBox>
+    <Separator/>
+    <TableView fx:id="tableLogs" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+            <TableColumn fx:id="colUtilisateur" text="Utilisateur" prefWidth="130"/>
+            <TableColumn fx:id="colAction" text="Action" prefWidth="180"/>
+            <TableColumn fx:id="colDetails" text="Détails" prefWidth="320"/>
+            <TableColumn fx:id="colDate" text="Date/Heure" prefWidth="160"/>
+        </columns>
+        <placeholder><Label text="Aucune entrée dans le journal."/></placeholder>
+    </TableView>
+</VBox>

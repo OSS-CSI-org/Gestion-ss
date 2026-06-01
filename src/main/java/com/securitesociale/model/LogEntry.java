@@ -1,33 +1,34 @@
 package com.securitesociale.model;
 
+import javafx.beans.property.*;
 import java.time.LocalDateTime;
 
 public class LogEntry {
-
-    private int id;
-    private String utilisateur;
-    private String action;
-    private String details;
-    private String ipAddress;
-    private LocalDateTime createdAt;
+    private final IntegerProperty id = new SimpleIntegerProperty();
+    private final StringProperty utilisateur = new SimpleStringProperty();
+    private final StringProperty action = new SimpleStringProperty();
+    private final StringProperty details = new SimpleStringProperty();
+    private final ObjectProperty<LocalDateTime> createdAt = new SimpleObjectProperty<>();
 
     public LogEntry() {}
 
-    public int getId() { return id; }
-    public void setId(int v) { this.id = v; }
+    public LogEntry(int id, String utilisateur, String action, String details, LocalDateTime createdAt) {
+        this.id.set(id);
+        this.utilisateur.set(utilisateur);
+        this.action.set(action);
+        this.details.set(details);
+        this.createdAt.set(createdAt);
+    }
 
-    public String getUtilisateur() { return utilisateur; }
-    public void setUtilisateur(String v) { this.utilisateur = v; }
+    public IntegerProperty idProperty() { return id; }
+    public StringProperty utilisateurProperty() { return utilisateur; }
+    public StringProperty actionProperty() { return action; }
+    public StringProperty detailsProperty() { return details; }
+    public ObjectProperty<LocalDateTime> createdAtProperty() { return createdAt; }
 
-    public String getAction() { return action; }
-    public void setAction(String v) { this.action = v; }
-
-    public String getDetails() { return details; }
-    public void setDetails(String v) { this.details = v; }
-
-    public String getIpAddress() { return ipAddress; }
-    public void setIpAddress(String v) { this.ipAddress = v; }
-
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime v) { this.createdAt = v; }
+    public int getId() { return id.get(); }
+    public String getUtilisateur() { return utilisateur.get(); }
+    public String getAction() { return action.get(); }
+    public String getDetails() { return details.get(); }
+    public LocalDateTime getCreatedAt() { return createdAt.get(); }
 }

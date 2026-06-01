@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.securitesociale.controller.AdminDashboardController">
+    <children>
+        <!-- Barre latérale -->
+        <VBox fx:id="sidebar" prefWidth="260.0" prefHeight="700.0" styleClass="sidebar"
+              AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.bottomAnchor="0">
+            <children>
+                <!-- Logo / En-tête -->
+                <VBox alignment="CENTER" style="-fx-padding: 20 10 15 10;">
+                    <Label text="OSS" style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                    <Label text="Espace Agent SS" style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;"/>
+                </VBox>
+                <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+                <!-- KPI -->
+                <VBox spacing="6" style="-fx-padding: 12 10 12 10;">
+                    <Label text="TABLEAU DE BORD" styleClass="sidebar-section-label"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="kpi-box">
+                        <Label text="Assurés :" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="kpiAssures" text="—" style="-fx-text-fill: #00EAD3; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="kpi-box">
+                        <Label text="Médecins :" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="kpiMedecins" text="—" style="-fx-text-fill: #00EAD3; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="kpi-box">
+                        <Label text="Feuilles en attente :" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="kpiFeuilles" text="—" style="-fx-text-fill: #FFD700; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="kpi-box">
+                        <Label text="Total remboursé :" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+                        <Label fx:id="kpiRemboursements" text="—" style="-fx-text-fill: #00EAD3; -fx-font-size: 10px;"/>
+                    </HBox>
+                </VBox>
+                <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+                <!-- Navigation -->
+                <VBox spacing="4" style="-fx-padding: 10 8 10 8;" VBox.vgrow="ALWAYS">
+                    <Label text="GESTION" styleClass="sidebar-section-label"/>
+                    <Button text="Inscrire un assuré" onAction="#handleRegisterInsured" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
+                    <Button text="Liste des assurés" onAction="#handleViewInsureds" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
+                    <Button text="Enregistrer un médecin" onAction="#handleRegisterDoctor" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
+                    <Button text="Liste des médecins" onAction="#handleViewDoctors" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
+                    <Separator style="-fx-padding: 4 0;" VBox.margin="0 0 4 0"/>
+                    <Label text="REMBOURSEMENTS" styleClass="sidebar-section-label"/>
+                    <Button text="Traiter remboursements" onAction="#handleRemboursements" styleClass="sidebar-button-accent" prefWidth="240" prefHeight="40"/>
+                    <Separator style="-fx-padding: 4 0;"/>
+                    <Label text="AUDIT" styleClass="sidebar-section-label"/>
+                    <Button text="Journal d'audit" onAction="#handleJournalAudit" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
+                </VBox>
+
+                <!-- Déconnexion -->
+                <Button text="Déconnexion" onAction="#handleLogout" styleClass="logout-btn"
+                        prefWidth="220" prefHeight="38">
+                    <VBox.margin><Insets bottom="16" left="20" right="20"/></VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+
+        <!-- Zone de contenu principale -->
+        <AnchorPane fx:id="contentArea" layoutX="260.0" prefHeight="700.0" prefWidth="940.0"
+                    styleClass="content-area"
+                    AnchorPane.topAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+            <children>
+                <VBox alignment="CENTER" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                      AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" spacing="10">
+                    <Label text="Bienvenue dans votre espace Agent SS"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A5C72;"/>
+                    <Label text="Sélectionnez une fonctionnalité dans le menu de gauche."
+                           style="-fx-text-fill: #888; -fx-font-size: 13px;"/>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

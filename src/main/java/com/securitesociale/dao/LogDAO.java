@@ -2,61 +2,81 @@ package com.securitesociale.dao;
 
 import com.securitesociale.config.DatabaseManager;
 import com.securitesociale.model.LogEntry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.sql.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class LogDAO {
 
-    public static void insert(String utilisateur, String action, String details) {
+    private static final Logger log = LoggerFactory.getLogger(LogDAO.class);
+
+    public void enregistrer(String utilisateur, String action, String details) {
         String sql = "INSERT INTO logs (utilisateur, action, details) VALUES (?, ?, ?)";
-        try (Connection c = DatabaseManager.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, utilisateur);
             ps.setString(2, action);
             ps.setString(3, details);
             ps.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("Erreur enregistrement log : {}", e.getMessage());
         }
     }
 
-    public List<LogEntry> findAll() {
-        List<LogEntry> list = new ArrayList<>();
-        String sql = "SELECT * FROM logs ORDER BY created_at DESC";
-        try (Connection c = DatabaseManager.getConnection();
-             Statement st = c.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            while (rs.next()) list.add(map(rs));
+    public List<LogEntry> listerTous(int limite) {
+        String sql = "SELECT * FROM logs ORDER BY created_at DESC LIMIT ?";
+        List<LogEntry> liste = new ArrayList<>();
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, limite);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Timestamp ts = rs.getTimestamp("created_at");
+                    liste.add(new LogEntry(
+                            rs.getInt("id"),
+                            rs.getString("utilisateur"),
+                            rs.getString("action"),
+                            rs.getString("details"),
+                            ts != null ? ts.toLocalDateTime() : LocalDateTime.now()
+                    ));
+                }
+            }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            log.error("Erreur lecture logs : {}", e.getMessage());
         }
-        return list;
+        return liste;
     }
 
-    public int count() {
-        String sql = "SELECT COUNT(*) FROM logs";
-        try (Connection c = DatabaseManager.getConnection();
-             Statement st = c.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-            return rs.next() ? rs.getInt(1) : 0;
+    public List<LogEntry> rechercher(String terme) {
+        String sql = """
+            SELECT * FROM logs
+            WHERE LOWER(utilisateur) LIKE ? OR LOWER(action) LIKE ? OR LOWER(details) LIKE ?
+            ORDER BY created_at DESC LIMIT 500
+            """;
+        List<LogEntry> liste = new ArrayList<>();
+        String p = "%" + terme.toLowerCase() + "%";
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, p); ps.setString(2, p); ps.setString(3, p);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Timestamp ts = rs.getTimestamp("created_at");
+                    liste.add(new LogEntry(
+                            rs.getInt("id"),
+                            rs.getString("utilisateur"),
+                            rs.getString("action"),
+                            rs.getString("details"),
+                            ts != null ? ts.toLocalDateTime() : LocalDateTime.now()
+                    ));
+                }
+            }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            log.error("Erreur recherche logs : {}", e.getMessage());
         }
-    }
-
-    private LogEntry map(ResultSet rs) throws SQLException {
-        LogEntry e = new LogEntry();
-        e.setId(rs.getInt("id"));
-        e.setUtilisateur(rs.getString("utilisateur"));
-        e.setAction(rs.getString("action"));
-        e.setDetails(rs.getString("details"));
-        e.setIpAddress(rs.getString("ip_address"));
-
-        Timestamp ts = rs.getTimestamp("created_at");
-        if (ts != null) e.setCreatedAt(ts.toLocalDateTime());
-
-        return e;
+        return liste;
     }
 }

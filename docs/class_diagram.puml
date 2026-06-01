@@ -1,0 +1,193 @@
+@startuml DiagrammeDeClasses_OSS
+!theme plain
+skinparam classBackgroundColor #EBF5F8
+skinparam classBorderColor #1A5C72
+skinparam packageBackgroundColor #F5F8FA
+
+title Diagramme de classes — Gestion OSS\nENSPY 3GI 2026
+
+package "model" {
+    class AgentSS {
+        +id : int
+        +login : String
+        +motDePasse : String
+        +createdAt : LocalDateTime
+    }
+
+    class Medecin {
+        +numMedecin : int
+        +nom : String
+        +prenom : String
+        +email : String
+        +dateNaissance : LocalDate
+        +sexe : String
+        +login : String
+        +motDePasse : String
+        +typeMedecin : String
+        +typeFormation : String
+        +nomSpecialite : String
+        +actif : boolean
+        --
+        +isGeneraliste() : boolean
+        +isSpecialiste() : boolean
+        +getNomComplet() : String
+    }
+
+    class Assure {
+        +numAssure : int
+        +nom : String
+        +prenom : String
+        +email : String
+        +dateNaissance : LocalDate
+        +sexe : String
+        +numCompteBancaire : String
+        +numMedecinTraitant : int
+        --
+        +getNomComplet() : String
+    }
+
+    class Consultation {
+        +numConsultation : int
+        +dateConsult : LocalDate
+        +motif : String
+        +diagnostic : String
+        +numMedecin : int
+        +numAssure : int
+    }
+
+    class FeuilleMaladie {
+        +numFeuille : int
+        +dateEmission : LocalDate
+        +statut : String
+        +numConsultation : int
+    }
+
+    class Prescription {
+        +numPrescription : int
+        +datePrescription : LocalDate
+        +type : String
+        +contenu : String
+        +numConsultation : int
+        +codeMedicament : String
+        +nomMedicament : String
+        +posologie : String
+        +typeExamen : String
+        +motifMedical : String
+        +numSpecialiste : int
+    }
+
+    class Remboursement {
+        +numRemboursement : int
+        +nature : String
+        +taux : BigDecimal
+        +montant : BigDecimal
+        +modeReglement : String
+        +statut : String
+        +numFeuille : int
+    }
+
+    class LogEntry {
+        +id : int
+        +utilisateur : String
+        +action : String
+        +details : String
+        +createdAt : LocalDateTime
+    }
+}
+
+package "dao" {
+    class AssureDAO {
+        +creer(Assure) : boolean
+        +trouverParId(int) : Optional<Assure>
+        +listerTous() : List<Assure>
+        +rechercher(String) : List<Assure>
+        +mettreAJour(Assure) : boolean
+        +supprimer(int) : boolean
+    }
+
+    class MedecinDAO {
+        +creer(Medecin) : boolean
+        +trouverParLogin(String) : Optional<Medecin>
+        +listerSpecialistes() : List<Medecin>
+        +desactiver(int) : boolean
+        +changerMotDePasse(int, String) : boolean
+    }
+
+    class FeuilleMaladieDAO {
+        +creer(int) : int
+        +listerEnAttente() : List<FeuilleMaladie>
+        +listerParMedecin(int) : List<FeuilleMaladie>
+        +changerStatut(int, String) : boolean
+        +compterEnAttente() : int
+    }
+
+    class RemboursementDAO {
+        +creer(Remboursement) : boolean
+        +marquerEffectue(int) : boolean
+        +totalRembourse() : BigDecimal
+    }
+
+    class LogDAO {
+        +enregistrer(String, String, String) : void
+        +listerTous(int) : List<LogEntry>
+        +rechercher(String) : List<LogEntry>
+    }
+}
+
+package "service" {
+    class AuthService {
+        +authentifierAgentSS(String, String) : boolean
+        +authentifierMedecin(String, String) : Optional<Medecin>
+        +deconnecter() : void
+        +initialiserCompteAdminParDefaut() : void
+    }
+
+    class RemboursementService {
+        +TARIF_GENERALISTE : BigDecimal = 10000
+        +TARIF_SPECIALISTE : BigDecimal = 12000
+        +TAUX_GENERALISTE : BigDecimal = 100
+        +TAUX_SPECIALISTE : BigDecimal = 80
+        --
+        +traiterRemboursement(int, String, String) : boolean
+        +calculerMontant(String) : BigDecimal
+        +getRecapitulatif(String, String) : String
+    }
+
+    class PdfService {
+        +genererFactureRemboursement(Remboursement, FeuilleMaladie) : String
+    }
+
+    class LogService {
+        +{static} log(String, String) : void
+    }
+}
+
+package "util" {
+    class SessionManager {
+        -{static} instance : SessionManager
+        +ouvrirSessionAgentSS(String) : void
+        +ouvrirSessionMedecin(Medecin) : void
+        +fermerSession() : void
+        +estConnecte() : boolean
+        +estAgentSS() : boolean
+        +estMedecin() : boolean
+    }
+
+    class PasswordUtil {
+        +{static} hash(String) : String
+        +{static} verify(String, String) : boolean
+        +{static} validerComplexite(String) : boolean
+        +{static} evaluerForce(String) : int
+    }
+}
+
+' Relations
+Medecin "1" -- "0..*" Assure : traite >
+Medecin "1" -- "0..*" Consultation : réalise >
+Assure "1" -- "0..*" Consultation : concerne <
+Consultation "1" -- "1" FeuilleMaladie : génère >
+Consultation "1" -- "0..*" Prescription : contient >
+FeuilleMaladie "1" -- "0..1" Remboursement : donne lieu >
+Medecin "0..1" -- "0..*" Prescription : reçoit (spécialiste) >
+
+@enduml

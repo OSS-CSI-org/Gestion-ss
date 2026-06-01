@@ -1,103 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.PasswordField?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<HBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.securitesociale.controller.AuthController"
-      prefHeight="600" prefWidth="900">
-
-    <!-- ═══════════════ PANNEAU GAUCHE — IDENTITÉ VISUELLE ═══════════════ -->
-    <VBox styleClass="login-brand" alignment="CENTER" spacing="28"
-          HBox.hgrow="ALWAYS">
-        <padding><Insets top="60" right="48" bottom="48" left="48"/></padding>
-
-        <!-- Logo -->
-        <Label styleClass="login-logo" text="SS"/>
-
-        <!-- Titre -->
-        <VBox spacing="6" alignment="CENTER">
-            <Label styleClass="login-brand-title" text="Sécurité Sociale"/>
-            <Label styleClass="login-brand-subtitle" text="Système de Gestion"/>
+<AnchorPane prefHeight="520.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.securitesociale.controller.LoginController">
+    <children>
+        <!-- Panneau gauche — branding OSS -->
+        <VBox prefWidth="440.0" prefHeight="520.0" styleClass="left-form"
+              AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.bottomAnchor="0"
+              alignment="CENTER" spacing="14">
+            <Label text="OSS" styleClass="logo-label"/>
+            <Label text="Organisme de Sécurité Sociale"
+                   style="-fx-text-fill: rgba(255,255,255,0.85); -fx-font-size: 15px; -fx-font-weight: bold;"
+                   wrapText="true" textAlignment="CENTER"/>
+            <Label text="ENSPY · Génie Informatique · 3GI · 2026"
+                   style="-fx-text-fill: rgba(255,255,255,0.6); -fx-font-size: 11px;"
+                   wrapText="true" textAlignment="CENTER"/>
+            <padding><Insets topRightBottomLeft="40"/></padding>
         </VBox>
 
-        <!-- Description -->
-        <Label styleClass="login-brand-desc"
-               text="Gérez les dossiers médicaux, les consultations et les remboursements en toute sécurité."
-               wrapText="true" textAlignment="CENTER" maxWidth="280"/>
+        <!-- Panneau droit — formulaire connexion -->
+        <VBox prefWidth="460.0" prefHeight="520.0" styleClass="right-form"
+              AnchorPane.topAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"
+              alignment="CENTER" spacing="14">
+            <padding><Insets topRightBottomLeft="40"/></padding>
+            <children>
+                <Label text="Connexion" styleClass="form-title"/>
+                <Label text="Bienvenue sur la plateforme OSS"
+                       style="-fx-text-fill: #666; -fx-font-size: 13px;"/>
 
-        <Region VBox.vgrow="ALWAYS"/>
+                <!-- Sélection du rôle -->
+                <HBox spacing="30" alignment="CENTER">
+                    <children>
+                        <RadioButton fx:id="radioAgentSS" text="Agent SS" selected="true"
+                                     styleClass="role-radio"/>
+                        <RadioButton fx:id="radioMedecin" text="Médecin"
+                                     styleClass="role-radio"/>
+                    </children>
+                </HBox>
 
-        <!-- Version -->
-        <Label styleClass="login-version" text="v1.0.0  ·  ENSPY  ·  Yaoundé 2026"/>
-    </VBox>
+                <!-- Champs de connexion -->
+                <VBox spacing="8" maxWidth="340">
+                    <Label text="Identifiant" styleClass="field-label"/>
+                    <TextField fx:id="loginField" promptText="Votre identifiant"
+                               styleClass="textfield" maxWidth="340"/>
+                    <Label text="Mot de passe" styleClass="field-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Votre mot de passe"
+                                   styleClass="textfield" maxWidth="340"/>
+                </VBox>
 
-    <!-- ═══════════════ PANNEAU DROIT — FORMULAIRE ═══════════════ -->
-    <VBox styleClass="login-form-panel" alignment="CENTER_LEFT"
-          HBox.hgrow="ALWAYS">
-        <padding><Insets top="70" right="64" bottom="64" left="64"/></padding>
+                <!-- Message d'erreur -->
+                <Label fx:id="labelErreur" text="" styleClass="error-label"
+                       wrapText="true" maxWidth="340"/>
 
-        <!-- En-tête -->
-        <VBox spacing="6">
-            <Label styleClass="login-welcome"     text="Connexion"/>
-            <Label styleClass="login-welcome-sub" text="Bienvenue. Identifiez-vous pour accéder au système."/>
+                <!-- Bouton de connexion -->
+                <Button fx:id="btnConnexion" text="SE CONNECTER" onAction="#handleConnexion"
+                        styleClass="login-btn" prefWidth="340" prefHeight="42"/>
+
+                <!-- Comptes de démo -->
+                <VBox spacing="3"
+                      style="-fx-background-color: #f0f8ff; -fx-background-radius: 6; -fx-padding: 10;">
+                    <Label text="Comptes de démonstration :"
+                           style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #1A5C72;"/>
+                    <Label text="Agent SS     →  admin / Admin@2026"
+                           style="-fx-font-size: 10px; -fx-text-fill: #555; -fx-font-family: monospace;"/>
+                    <Label text="Généraliste  →  jmvondo / Medecin@2026"
+                           style="-fx-font-size: 10px; -fx-text-fill: #555; -fx-font-family: monospace;"/>
+                    <Label text="Spécialiste  →  habena / Medecin@2026"
+                           style="-fx-font-size: 10px; -fx-text-fill: #555; -fx-font-family: monospace;"/>
+                </VBox>
+            </children>
         </VBox>
-
-        <Region minHeight="40"/>
-
-        <!-- Identifiant -->
-        <VBox spacing="7">
-            <Label styleClass="field-label" text="Identifiant"/>
-            <TextField fx:id="loginField"
-                       styleClass="text-field-modern"
-                       promptText="Votre identifiant"
-                       maxWidth="1.7976931348623157E308"/>
-        </VBox>
-
-        <Region minHeight="18"/>
-
-        <!-- Mot de passe -->
-        <VBox spacing="7">
-            <Label styleClass="field-label" text="Mot de passe"/>
-            <PasswordField fx:id="passwordField"
-                           styleClass="text-field-modern"
-                           promptText="Votre mot de passe"
-                           maxWidth="1.7976931348623157E308"/>
-        </VBox>
-
-        <Region minHeight="12"/>
-
-        <!-- Message d'erreur (masqué par défaut) -->
-        <Label fx:id="errorLabel"
-               styleClass="error-label"
-               text=""
-               maxWidth="1.7976931348623157E308"
-               wrapText="true"
-               visible="false"
-               managed="false"/>
-
-        <Region minHeight="28"/>
-
-        <!-- Bouton connexion -->
-        <Button fx:id="loginButton"
-                styleClass="btn-primary"
-                text="Se connecter"
-                maxWidth="1.7976931348623157E308"
-                onAction="#handleLogin"/>
-
-        <Region VBox.vgrow="ALWAYS"/>
-
-        <!-- Pied de page -->
-        <Label styleClass="login-footer"
-               text="© 2026 ENSPY — Université de Yaoundé I"
-               maxWidth="1.7976931348623157E308"
-               alignment="CENTER"/>
-    </VBox>
-
-</HBox>
+    </children>
+</AnchorPane>

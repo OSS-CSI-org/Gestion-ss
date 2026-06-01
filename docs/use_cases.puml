@@ -1,0 +1,96 @@
+@startuml DiagrammeCasUtilisation_OSS
+!theme plain
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam backgroundColor #F5F8FA
+skinparam usecase {
+    BackgroundColor #EBF5F8
+    BorderColor #1A5C72
+}
+
+title Diagramme de cas d'utilisation — Gestion OSS\nENSPY 3GI 2026
+
+actor "Agent SS\n(Administrateur)" as AgentSS
+actor "Médecin\nGénéraliste" as MedGen
+actor "Médecin\nSpécialiste" as MedSpec
+
+rectangle "Système OSS" {
+    package "Authentification" {
+        usecase "Se connecter" as UC_LOGIN
+        usecase "Se déconnecter" as UC_LOGOUT
+        usecase "Changer mot de passe" as UC_CHGPWD
+    }
+
+    package "Gestion Assurés (Agent SS)" {
+        usecase "Inscrire un assuré" as UC_INSC_ASSURE
+        usecase "Consulter la liste des assurés" as UC_VIEW_ASSURES
+        usecase "Modifier un assuré" as UC_EDIT_ASSURE
+        usecase "Supprimer un assuré" as UC_DEL_ASSURE
+    }
+
+    package "Gestion Médecins (Agent SS)" {
+        usecase "Enregistrer un médecin" as UC_INSC_MED
+        usecase "Consulter la liste des médecins" as UC_VIEW_MED
+        usecase "Désactiver un médecin" as UC_DEACT_MED
+    }
+
+    package "Activité Médicale" {
+        usecase "Créer une consultation" as UC_CONSULT
+        usecase "Enregistrer feuille de maladie" as UC_FEUILLE
+        usecase "Prescrire un médicament" as UC_PRESCMED
+        usecase "Orienter vers spécialiste" as UC_ORIENT
+        usecase "Consulter ses feuilles" as UC_MES_FEUILLES
+    }
+
+    package "Remboursements (Agent SS)" {
+        usecase "Voir feuilles en attente" as UC_LIST_REMBOURS
+        usecase "Calculer montant remboursement" as UC_CALC
+        usecase "Valider remboursement" as UC_VALID_REMBOURS
+        usecase "Générer facture PDF" as UC_PDF
+        usecase "Simuler virement bancaire" as UC_VIREMENT
+    }
+
+    package "Audit (Agent SS)" {
+        usecase "Consulter journal d'audit" as UC_AUDIT
+    }
+}
+
+' Connexions Agent SS
+AgentSS --> UC_LOGIN
+AgentSS --> UC_INSC_ASSURE
+AgentSS --> UC_VIEW_ASSURES
+AgentSS --> UC_EDIT_ASSURE
+AgentSS --> UC_DEL_ASSURE
+AgentSS --> UC_INSC_MED
+AgentSS --> UC_VIEW_MED
+AgentSS --> UC_DEACT_MED
+AgentSS --> UC_LIST_REMBOURS
+AgentSS --> UC_VALID_REMBOURS
+AgentSS --> UC_AUDIT
+AgentSS --> UC_LOGOUT
+
+' Connexions Médecin Généraliste
+MedGen --> UC_LOGIN
+MedGen --> UC_CONSULT
+MedGen --> UC_FEUILLE
+MedGen --> UC_PRESCMED
+MedGen --> UC_ORIENT
+MedGen --> UC_MES_FEUILLES
+MedGen --> UC_CHGPWD
+MedGen --> UC_LOGOUT
+
+' Connexions Médecin Spécialiste
+MedSpec --> UC_LOGIN
+MedSpec --> UC_CONSULT
+MedSpec --> UC_FEUILLE
+MedSpec --> UC_MES_FEUILLES
+MedSpec --> UC_CHGPWD
+MedSpec --> UC_LOGOUT
+
+' Inclusions
+UC_CONSULT ..> UC_FEUILLE : <<include>>
+UC_VALID_REMBOURS ..> UC_CALC : <<include>>
+UC_VALID_REMBOURS ..> UC_VIREMENT : <<include>>
+UC_VALID_REMBOURS ..> UC_PDF : <<include>>
+
+@enduml
