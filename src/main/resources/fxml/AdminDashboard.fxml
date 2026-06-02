@@ -49,7 +49,9 @@
                     <Button text="Liste des assurés" onAction="#handleViewInsureds" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
                     <Button text="Enregistrer un médecin" onAction="#handleRegisterDoctor" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
                     <Button text="Liste des médecins" onAction="#handleViewDoctors" styleClass="sidebar-button" prefWidth="240" prefHeight="40"/>
-                    <Separator style="-fx-padding: 4 0;" VBox.margin="0 0 4 0"/>
+                    <Separator style="-fx-padding: 4 0;">
+                        <VBox.margin><Insets bottom="4"/></VBox.margin>
+                    </Separator>
                     <Label text="REMBOURSEMENTS" styleClass="sidebar-section-label"/>
                     <Button text="Traiter remboursements" onAction="#handleRemboursements" styleClass="sidebar-button-accent" prefWidth="240" prefHeight="40"/>
                     <Separator style="-fx-padding: 4 0;"/>

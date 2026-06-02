@@ -54,7 +54,7 @@ public class MedecinDAO {
 
     // ── Authentification ──────────────────────────────────────────
     public Optional<Medecin> trouverParLogin(String login) {
-        String sql = "SELECT * FROM medecins WHERE login = ? AND actif = TRUE";
+        String sql = "SELECT * FROM medecins WHERE LOWER(login) = LOWER(?) AND actif = TRUE";
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, login);

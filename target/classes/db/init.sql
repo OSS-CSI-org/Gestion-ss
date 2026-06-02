@@ -125,28 +125,28 @@ CREATE INDEX IF NOT EXISTS idx_feuilles_statut     ON feuilles_maladie(statut);
 -- Agent SS admin (password: Admin@2026)
 -- Hash BCrypt de 'Admin@2026'
 INSERT INTO agents_ss (login, mot_de_passe) VALUES
-    ('admin', '$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewYpfHQpHSLcyGKi')
+    ('admin', '$2a$12$8UOaCOgb7sBLwHgRwhkk6.xqSm4I1/mgXPBDXwxf5mm7wEuWGGvsm')
 ON CONFLICT (login) DO NOTHING;
 
 -- Médecins généralistes (password: Medecin@2026)
 -- Hash BCrypt de 'Medecin@2026'
 INSERT INTO medecins (nom, prenom, email, date_naissance, sexe, login, mot_de_passe, type_medecin, type_formation, actif) VALUES
     ('MVONDO', 'Jean-Pierre', 'jp.mvondo@oss.cm', '1975-03-15', 'M', 'jmvondo',
-     '$2a$12$Qp5C1E6zM7bN4xO8wT3yXu.kKpJ2nVrAsDfGhIjLmNoBqWxYzUvTi', 'GENERALISTE', 'Médecine Générale', TRUE),
+     '$2a$12$j.qNDTu5IfxzseTohT.cJe8anRuy7BGhkZ52g7.L3uunlyfHmncbu', 'GENERALISTE', 'Médecine Générale', TRUE),
     ('BIYONG', 'Marie-Claire', 'mc.biyong@oss.cm', '1980-07-22', 'F', 'mbiyong',
-     '$2a$12$Qp5C1E6zM7bN4xO8wT3yXu.kKpJ2nVrAsDfGhIjLmNoBqWxYzUvTi', 'GENERALISTE', 'Médecine Familiale', TRUE),
+     '$2a$12$j.qNDTu5IfxzseTohT.cJe8anRuy7BGhkZ52g7.L3uunlyfHmncbu', 'GENERALISTE', 'Médecine Familiale', TRUE),
     ('NKOA', 'Samuel', 's.nkoa@oss.cm', '1968-11-10', 'M', 'snkoa',
-     '$2a$12$Qp5C1E6zM7bN4xO8wT3yXu.kKpJ2nVrAsDfGhIjLmNoBqWxYzUvTi', 'GENERALISTE', 'Médecine Générale', TRUE)
+     '$2a$12$j.qNDTu5IfxzseTohT.cJe8anRuy7BGhkZ52g7.L3uunlyfHmncbu', 'GENERALISTE', 'Médecine Générale', TRUE)
 ON CONFLICT (login) DO NOTHING;
 
 -- Médecins spécialistes (password: Medecin@2026)
 INSERT INTO medecins (nom, prenom, email, date_naissance, sexe, login, mot_de_passe, type_medecin, nom_specialite, actif) VALUES
     ('ABENA', 'Hélène', 'h.abena@oss.cm', '1972-05-08', 'F', 'habena',
-     '$2a$12$Qp5C1E6zM7bN4xO8wT3yXu.kKpJ2nVrAsDfGhIjLmNoBqWxYzUvTi', 'SPECIALISTE', 'Cardiologie', TRUE),
+     '$2a$12$j.qNDTu5IfxzseTohT.cJe8anRuy7BGhkZ52g7.L3uunlyfHmncbu', 'SPECIALISTE', 'Cardiologie', TRUE),
     ('ONANA', 'Paul', 'p.onana@oss.cm', '1965-09-30', 'M', 'ponana',
-     '$2a$12$Qp5C1E6zM7bN4xO8wT3yXu.kKpJ2nVrAsDfGhIjLmNoBqWxYzUvTi', 'SPECIALISTE', 'Radiologie', TRUE),
+     '$2a$12$j.qNDTu5IfxzseTohT.cJe8anRuy7BGhkZ52g7.L3uunlyfHmncbu', 'SPECIALISTE', 'Radiologie', TRUE),
     ('MENGUE', 'Isabelle', 'i.mengue@oss.cm', '1978-01-25', 'F', 'imengue',
-     '$2a$12$Qp5C1E6zM7bN4xO8wT3yXu.kKpJ2nVrAsDfGhIjLmNoBqWxYzUvTi', 'SPECIALISTE', 'Pédiatrie', TRUE)
+     '$2a$12$j.qNDTu5IfxzseTohT.cJe8anRuy7BGhkZ52g7.L3uunlyfHmncbu', 'SPECIALISTE', 'Pédiatrie', TRUE)
 ON CONFLICT (login) DO NOTHING;
 
 -- Assurés de démonstration

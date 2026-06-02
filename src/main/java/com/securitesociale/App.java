@@ -27,7 +27,7 @@ public class App extends Application {
     public void start(Stage primaryStage) throws Exception {
         NavigationUtil.setMainStage(primaryStage);
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Login.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
         Scene scene = new Scene(loader.load());
         scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
 

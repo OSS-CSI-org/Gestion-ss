@@ -64,7 +64,7 @@ public class DoctorDashboardController {
     @FXML
     private void handleLogout(ActionEvent e) {
         new AuthService().deconnecter();
-        NavigationUtil.naviguerVers("/fxml/Login.fxml", "Connexion");
+        NavigationUtil.naviguerVers("/fxml/login.fxml", "Connexion");
     }
 
     // ── Chargement de sous-vue ─────────────────────────────────────

@@ -19,6 +19,8 @@ target/
 .classpath
 .factorypath
 *.eclipse
+.claude
+.opencode
 
 # Configuration sensible (NE JAMAIS COMMITTER)
 src/main/resources/application.properties
